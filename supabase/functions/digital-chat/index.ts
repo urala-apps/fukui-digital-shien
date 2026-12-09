@@ -3,7 +3,7 @@
 //   POST { bot, topic, messages: [{ role, content }] } → { answer, src, choices, handoff }
 //   GET  ?bot=<id>&faq=1 → { faq }（小窓が AI につながらないときの答えに使う。公開の印がある Q&A だけ）
 //   - 設定は配信元（GitHub Pages）の bots/<bot>.json（補助金の一覧 topics と、最初に置いた資料・公式サイトの URL）
-//   - 管理者ページ（admin/）から登録したもの（chat_docs 表の、種類ごとに一番新しい行）を優先して読む
+//   - 管理者ページから登録したもの（chat_docs 表の、種類ごとに一番新しい行）を優先して読む
 //       <補助金>.youkou / youryou / yoshiki / other … 募集要項・交付要領・様式・その他の公式資料（本文）
 //       <補助金>.site1 / site2 … 公式サイト①②（URL。関数がページを読みに行き、1時間おぼえておく）
 //       qa … Q&A（[{q, a, src, k, t, pub}]。t は補助金、pub が false のものは AI の答えにだけ使い、小窓の「よくある質問」には出さない）

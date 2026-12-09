@@ -14,7 +14,7 @@
 | `w.js` | 小窓の本体（Shadow DOM）。最初に補助金を選ぶ。AI につながらないときは知らせてから FAQ で答える |
 | `bots/digital.json` | 設定（名前・色・あいさつ・問い合わせ先・置いてよいドメイン・月の上限・補助金 `topics`・最初の FAQ） |
 | `bots/dx.*.txt`・`bots/challenge.*.txt` | 最初に置いた資料（公式の募集要領などをテキストにしたもの） |
-| `admin/` | 管理者ページ（ログインして資料・公式サイトの URL・Q&A を登録する） |
+| `kanri-*/` | 管理者ページ（ログインして資料・公式サイトの URL・Q&A を登録する） |
 | `supabase/functions/digital-chat/` | AI で答える Edge Function（Claude Haiku 5.5） |
 | `supabase/migrations/` | 表の変更 |
 | `index.html` | 見本のページ（公開前の確認用） |
@@ -28,7 +28,7 @@
 
 ## 管理者ページ
 
-`https://urala-apps.github.io/fukui-digital-shien/admin/`
+管理者だけに伝える URL（このリポジトリの `kanri-` で始まるフォルダ。名前で当てられないようにしている）
 
 補助金ごとに次を登録できます。登録するたびに新しい版として残り、前の版に戻せます。遅くとも2分で答えに使われます。
 
