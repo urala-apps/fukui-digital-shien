@@ -111,7 +111,7 @@ summary{cursor:pointer;color:var(--muted);font-size:.85rem}
     if (!ok) { say($("#loginMsg"), "このアカウントは管理者に登録されていません。", false); await sb.auth.signOut(); return; }
     try { cfg = await (await fetch(`../bots/${BOT}.json`, { cache: "no-cache" })).json(); }
     catch { return say($("#loginMsg"), "設定を読み込めませんでした。時間をおいてお試しください。", false); }
-    $("#title").textContent = `チャットボット管理（${cfg.topics ? cfg.topics.map((t) => t.short).join("・") : cfg.name}）`;
+    $("#title").textContent = `チャットボット管理（${cfg.topics ? cfg.topics.map((t) => t.short).join("・") : cfg.title_admin || cfg.name}）`;
     $("#login").hidden = true; $("#app").hidden = false; $("#logout").hidden = false;
     build();
   }
@@ -139,16 +139,18 @@ summary{cursor:pointer;color:var(--muted);font-size:.85rem}
 
   function build() {
     const app = $("#app");
-    const topics = cfg.topics || [{ id: "main", name: cfg.name, short: "", docs: [] }];
+    // 補助金が1つのボットは、設定の docs・sites をそのまま使う（種類の名前に補助金の印を付けない）
+    const topics = cfg.topics || [{ id: "", name: cfg.name, short: "", year: cfg.year, docs: cfg.docs || [], sites: cfg.sites || [] }];
+    const key = (t, k) => (t.id ? `${t.id}.${k}` : k);
     for (const t of topics) {
       const card = el("section", "card");
       card.append(el("h2", "", t.name + (t.year ? `（${t.year}）` : "")));
       card.append(el("p", "muted", "公式の資料を PDF・Word（.docx）・テキストで上げると、中身を文章にして表示します。ページ番号が答えの出典になるので、PDF は「（P.1）」などの区切りが残っているか確かめてから登録してください。"));
       for (const [slot, label] of SLOTS) {
         const d = (t.docs || []).find((x) => x.slot === slot) || {};
-        card.append(docSection(`${t.id}.${slot}`, label, d.name, (d.files || []).length > 0));
+        card.append(docSection(key(t, slot), label, d.name, (d.files || []).length > 0));
       }
-      for (const n of [1, 2]) card.append(siteSection(`${t.id}.site${n}`, `公式サイト${n === 1 ? "①" : "②"}`, (t.sites || [])[n - 1] || ""));
+      for (const n of [1, 2]) card.append(siteSection(key(t, `site${n}`), `公式サイト${n === 1 ? "①" : "②"}`, (t.sites || [])[n - 1] || ""));
       app.append(card);
     }
     app.append(qaSection(topics));
